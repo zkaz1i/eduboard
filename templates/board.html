@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}{{ b.short }} | EduBoard India{% endblock %}
+{% block content %}
+<section class="hero small"><div class="wrap herogrid"><div><h1>{{ b.short }}</h1><p>{{ b.full }}</p></div>{% include "_illustration.html" %}</div></section>
+<div class="wrap article">
+<section><h2>About the Board</h2><dl>{% for k,v in b.about %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endfor %}</dl></section>
+<section><h2>Curriculum and Subjects</h2>{% for p in b.curriculum %}<p>{{ p }}</p>{% endfor %}</section>
+<section><h2>Textbooks and Learning Resources</h2><ul>{% for p in b.textbooks %}<li>{{ p }}</li>{% endfor %}</ul></section>
+<section><h2>Examinations and Future Opportunities</h2><ul>{% for p in b.exams %}<li>{{ p }}</li>{% endfor %}</ul></section>
+<section><h2>Beyond Academics</h2><ul>{% for p in b.beyond %}<li>{{ p }}</li>{% endfor %}</ul></section>
+<section><h2>Schools Associated with the Board</h2><ul>{% for n,l in b.schools %}<li><b>{{ n }}</b>, {{ l }}</li>{% endfor %}</ul><p class="note">These are examples only. Affiliation can change, so confirm on the official website.</p></section>
+<section><h2>Key Characteristics</h2><ul class="ticks">{% for p in b.key %}<li>{{ p }}</li>{% endfor %}</ul></section>
+<p class="note">Details may change. For current information visit <a href="{{ b.url }}" target="_blank" rel="noopener">{{ b.url }}</a>.</p>
+</div>{% endblock %}

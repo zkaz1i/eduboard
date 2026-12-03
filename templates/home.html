@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><div class="wrap herogrid"><div>
+ <h1>Explore School Education Boards in India</h1>
+ <p>EduBoard India helps students and parents understand CBSE, CISCE and NIOS: how each works, what it teaches, how exams are structured, and where it can lead.</p>
+ <a class="btn" href="{{ url_for('compare') }}">Compare the boards</a></div>
+ {% include "_illustration.html" %}</div></section>
+<section class="wrap"><h2>Choose a board</h2><div class="cards">
+{% for k,b in boards.items() %}<article class="card"><h3>{{ b.short }}</h3><h4>{{ b.full }}</h4><p>{{ b.blurb }}</p><a class="btn" href="{{ url_for('board', slug=k) }}">Explore {{ b.short }}</a></article>{% endfor %}
+</div></section>
+<section class="wrap two">
+ <div><h2>School boards in India</h2><p>Indian schools are affiliated to national or state boards that set the curriculum and conduct exams, most importantly at Class 10 and Class 12. This site covers three national-level boards.</p></div>
+ <div><h2>Why it matters</h2><p>The board shapes subject choices, teaching style, exam pattern, textbooks and flexibility, and can influence entrance exam preparation and higher education plans.</p></div>
+</section>
+<section class="wrap"><h2>Quick preview of differences</h2>
+<ul class="ticks"><li><b>CBSE:</b> national, NCERT-aligned curriculum.</li><li><b>CISCE:</b> broad syllabus with strong English emphasis (ICSE/ISC).</li><li><b>NIOS:</b> open, flexible schooling with on-demand exams.</li></ul>
+<a href="{{ url_for('compare') }}">See the full comparison &rarr;</a></section>
+{% endblock %}
