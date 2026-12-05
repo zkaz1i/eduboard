@@ -1,5 +1,6 @@
 # EduBoard India
 Independent educational information site on CBSE, CISCE and NIOS (Flask).
+(Not affiliated in anyway to the above boards.)
 
 ## Run locally
     python -m venv venv
